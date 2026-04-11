@@ -1,4 +1,4 @@
-package com.example.spring_mysql_demo;
+package com.example.springmysqldemo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

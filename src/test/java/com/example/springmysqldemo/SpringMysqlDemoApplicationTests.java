@@ -1,4 +1,4 @@
-package com.example.spring_mysql_demo;
+package com.example.springmysqldemo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
