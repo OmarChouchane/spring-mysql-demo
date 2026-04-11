@@ -1,14 +1,13 @@
-# Use an official OpenJDK runtime as a parent image
-FROM openjdk:17-jdk-slim
+# Build stage: compile the Spring Boot jar
+FROM gradle:8.4-jdk17 AS builder
+WORKDIR /workspace
+COPY . .
+RUN gradle bootJar --no-daemon
 
-# Set the working directory to /app
+# Runtime stage: run the generated jar on Java 17
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
+COPY --from=builder /workspace/build/libs/*.jar app.jar
 
-# Copy the current directory contents into the container at /app
-COPY build/libs/spring-mysql-demo.jar /app
-
-# Make port 8080 available to the world outside this container
 EXPOSE 8080
-
-# Run spring-mysql-demo.jar when the container launches
-CMD ["java", "-jar", "spring-mysql-demo.jar"]
+CMD ["java", "-jar", "app.jar"]
