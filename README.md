@@ -45,27 +45,8 @@ Production-style milestone for a Java Spring Boot service backed by MySQL, conta
 
 ## Architecture Diagram
 
-Paste your Kubernetes architecture diagram in this section.
+<img width="918" height="536" alt="diagram-export-4-12-2026-2_27_19-PM" src="https://github.com/user-attachments/assets/391d0833-9457-48ff-a2b8-93f096e4de01" />
 
-Recommended options:
-
-- Add image file at docs/architecture.png and reference it with:
-
-  ```md
-  ![Kubernetes Architecture](docs/architecture.png)
-  ```
-
-- Or add Mermaid diagram directly:
-
-  ```mermaid
-  flowchart LR
-  	User --> LB[Spring App Service LoadBalancer]
-  	LB --> App[Spring App Pod]
-  	App --> MySQLSvc[MySQL Service ClusterIP]
-  	MySQLSvc --> MySQLPod[MySQL Pod]
-  	MySQLPod --> PVC[PersistentVolumeClaim]
-  	PVC --> PV[PersistentVolume hostPath /data/mysql]
-  ```
 
 ## Prerequisites
 
